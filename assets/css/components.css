@@ -1,6 +1,6 @@
 :root{--danger:#9C3B3B}
 body.lock{overflow:hidden}
-.ico{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--cocoa);cursor:pointer}.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25}
+.md .ico{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--cocoa);cursor:pointer}.md .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25}
 .btn--danger{background:var(--danger);border-color:var(--danger);color:#FFFBF5}
 /* Modal */
 .md{position:fixed;inset:0;z-index:100;display:flex}
