@@ -1,0 +1,1 @@
+{"cleanUrls":true,"rewrites":[{"source":"/shop/:room","destination":"/shop/index.html"}]}
