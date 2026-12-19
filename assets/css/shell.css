@@ -95,3 +95,17 @@ body.hdr-off .bar{top:0}
 .fs__panel{position:absolute;left:0;right:0;bottom:0;max-height:86svh;background:var(--ivory);border-radius:12px 12px 0 0;padding:var(--s4) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom));overflow-y:auto;transform:translateY(100%);transition:transform 400ms var(--ease-io);display:flex;flex-direction:column;gap:var(--s4)}
 .fs.is-open .fs__panel{transform:none}.fs h3{font-size:20px;margin:0 0 var(--s2)}.fs .chips{flex-wrap:wrap}.fs__foot{display:flex;gap:var(--s3);position:sticky;bottom:0;background:var(--ivory);padding-top:var(--s3)}.fs__foot .btn{flex:1}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:var(--s4)}.seg button{min-height:36px;padding:0 var(--s4);border:0;border-radius:999px;background:none;color:var(--cocoa);font:400 14px var(--sans);cursor:pointer}.seg button[aria-pressed=true]{background:var(--cocoa);color:var(--ivory)}
+.mslides,.mbar,.mpause{display:none}
+@media(max-width:767px){
+ .strands,.thread{display:none}.mslides,.mbar{display:block}.mbar{display:flex}.mpause{display:grid}
+ .mslides{position:absolute;inset:0}.mslide{position:absolute;inset:0;background:linear-gradient(to top,rgba(24,13,8,.8),rgba(24,13,8,.12) 58%,rgba(24,13,8,.35)),var(--img,none),var(--fb);background-size:cover;background-position:center;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity 1400ms var(--ease-io),transform 0s 1400ms,visibility 0s 1400ms}
+ .mslide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity 1400ms var(--ease-io),transform 7400ms linear,visibility 0s}
+ .mcap{position:absolute;left:var(--gutter);top:60px;max-width:70%}.mcap b{display:block;font:500 24px/1.1 var(--serif)}.mcap small{display:block;font-size:13px;opacity:.92;margin:2px 0 var(--s2)}.mcap a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #D9BE8C}
+ .mbar{position:absolute;z-index:3;top:10px;left:var(--gutter);right:var(--gutter);gap:6px}.mbar button{flex:1;height:24px;background:none;border:0;padding:0;position:relative;cursor:pointer}
+ .mbar button::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,251,245,.35)}.mbar i{position:absolute;left:0;right:0;top:11px;height:2px;background:#FFFBF5;transform:scaleX(0);transform-origin:left}
+ .mbar .done i{transform:scaleX(1)}.mbar .act i{animation:fill 7400ms linear forwards}.is-paused .mbar i{animation-play-state:paused}@keyframes fill{to{transform:scaleX(1)}}
+ .mpause{position:absolute;z-index:3;top:34px;right:calc(var(--gutter) - 12px);width:44px;height:44px;place-items:center;background:none;border:0;color:#FFFBF5;cursor:pointer}.mpause svg{width:20px;height:20px;fill:#FFFBF5;stroke:#FFFBF5;stroke-width:1.5}
+ .hero2__text{z-index:2}
+}
+@media(prefers-reduced-motion:reduce){.mslide,.mslide.is-on{transform:none}}
+@media(max-width:767px){.bar .dd{display:none}}
