@@ -17,4 +17,6 @@ S('Lilac Haze','#C9B6D9',1000),S('Plum Night','#5B3A55',1500),S('Honey Butter','
 {name:'Velvet claw clip',room:'accessories',category:'Headbands',colour:'Plum',hex:'#5B3A55',price:2000,origin:'curated'}];
 export const products=raw.map((p,i)=>({id:'d'+i,slug:p.name.toLowerCase().replace(/[^a-z]+/g,'-'),dummy:true,status:'made-to-order',...p}));
 export const rooms={'triple-crochet':{name:'Triple Crochet',tag:'Softly made, beautifully worn'},'shaloms-creations':{name:"Shalom\u2019s Creations",tag:'Stitched to fit you'},accessories:{name:'Accessories',tag:'The finishing touches'}};
-export const bundles=[{name:'The Blush Edit',room:'triple-crochet',price:2600,saves:400},{name:'The Cocoa Edit',room:'triple-crochet',price:3800,saves:700}];
+export const bundles=[{slug:'the-blush-edit',name:'The Blush Edit',room:'triple-crochet',price:2600,blurb:'Three soft pinks for every mood.',items:['Rosé Satin scrunchie','Blush Cloud scrunchie','Peach Bellini scrunchie']},
+{slug:'the-cocoa-edit',name:'The Cocoa Edit',room:'triple-crochet',price:3800,blurb:'Deep, warm neutrals that go with everything.',items:['Cocoa Velvet scrunchie','Mocha Twist scrunchie','Plum Night scrunchie','Honey Butter scrunchie']}];
+export const bundleOf=b=>{const its=b.items.map(n=>products.find(p=>p.name===n)),orig=its.reduce((t,p)=>t+p.price,0);return{...b,its,orig,saves:orig-b.price}};
