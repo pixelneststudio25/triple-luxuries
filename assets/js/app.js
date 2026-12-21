@@ -8,3 +8,10 @@ const show=l=>list.innerHTML=l.length?l.slice(0,8).map(p=>`<li><a href="/product
 const open=()=>{ov.hidden=false;document.body.classList.add('lock');show(products.filter(p=>p.featured));inp.focus()},close=()=>{ov.hidden=true;document.body.classList.remove('lock');btn.focus()};
 btn.addEventListener('click',open);ov.querySelector('[data-x]').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
 inp.addEventListener('input',()=>{const t=inp.value.trim().toLowerCase();show(t?products.filter(p=>[p.name,...p.colours.map(c=>c.name),p.category,rooms[p.room].name].join(' ').toLowerCase().includes(t)):products.filter(p=>p.featured))});
+
+// Home photos chosen in admin (rooms 1-3, sisters slide)
+import{LIVE}from'./data.js';
+(LIVE?.st?.home||[]).forEach((u,i)=>{if(!u)return;const src=u.replace('/upload/','/upload/c_limit,w_1400,h_1800,f_auto,q_auto/'),v=`url("${src}")`;
+  const room=['triple-crochet','shaloms-creations','accessories'][i];
+  document.querySelectorAll(room?`.strand[href="/shop/${room}"],.mega .room[href="/shop/${room}"] .ph`:'.strand--none').forEach(el=>{if(el.classList.contains('ph')){el.style.background=`${v} center/cover`;el.textContent=''}else el.style.setProperty('--img',v)});
+  const m=document.querySelectorAll('.mslide')[i];if(m){delete m.dataset.img;m.style.setProperty('--img',v)}});

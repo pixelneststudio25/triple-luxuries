@@ -22,3 +22,8 @@ document.addEventListener('click',e=>{const c=e.target.closest('.chip[data-k]'),
   else if(e.target.closest('[data-clear]')){f={category:null,colour:null};shown=PAGE;draw()}else if(k){f[k.dataset.clearK]=null;draw()}});
 $('#sort').addEventListener('change',e=>{sort=e.target.value;draw()});$('#more').addEventListener('click',()=>{shown+=PAGE;draw()});
 out.style.transition='opacity 150ms';draw();
+
+{const t=$('#tabs');if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let dir=1,x=0,wait=90,stopped=false;
+  ['pointerdown','touchstart','wheel','focusin'].forEach(e=>t.addEventListener(e,()=>stopped=true,{passive:true}));
+  const step=()=>{if(stopped)return;const max=t.scrollWidth-t.clientWidth;if(max>4){if(wait>0)wait--;else{x+=dir*.4;t.scrollLeft=x;if(x>=max||x<=0){x=Math.max(0,Math.min(max,x));dir=-dir;wait=90}}}requestAnimationFrame(step)};
+  const on=t.querySelector('[aria-current]');if(on&&on.offsetLeft+on.offsetWidth>t.offsetLeft+t.clientWidth)t.scrollLeft=x=on.offsetLeft;requestAnimationFrame(step)}}

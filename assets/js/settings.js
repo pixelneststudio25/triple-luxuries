@@ -6,5 +6,10 @@ export const settings={whatsapp:String(s.whatsapp||'2348075511221').replace(/\D/
 export const naira=n=>'\u20A6'+Number(n).toLocaleString('en-NG');
 document.querySelectorAll('[data-fee]').forEach(e=>e.textContent=naira(settings.deliveryFee));
 document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+settings.whatsapp+'?text='+encodeURIComponent('Hello Triple Luxuries, I would like to ask about an order.'));
-const a=document.querySelector('.announce span');if(a)a.textContent=settings.announce;
-if(!settings.announceOn||!settings.announce){document.querySelector('.announce')?.remove();document.body.classList.add('no-announce');document.documentElement.style.setProperty('--announce-h','0px')}
+document.querySelector('.announce')?.remove();document.body.classList.add('no-announce');
+document.getElementById('boot')?.classList.add('out');
+let seen;try{seen=sessionStorage.getItem('tl-pop')}catch(_){}
+if(!seen&&settings.announceOn&&settings.announce)setTimeout(async()=>{const{Modal}=await import('./ui.js');try{sessionStorage.setItem('tl-pop',1)}catch(_){}
+  let t;const m=Modal.open({title:'A little note',variant:'dialog',html:'<p class="note"></p><i class="note__bar"></i>',footer:'<button class="btn" data-modal-close>Lovely, thank you</button>',onClose:()=>clearTimeout(t)});
+  m.el.querySelector('.note').textContent=settings.announce;t=setTimeout(()=>m.close(),8000);
+  m.el.addEventListener('pointerdown',()=>{clearTimeout(t);m.el.querySelector('.note__bar')?.remove()})},900);
