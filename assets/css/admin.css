@@ -63,3 +63,8 @@ body:has(.adm) .toast{transform:translateY(-12px)}body:has(.adm) .toast.is-in{tr
 .tabbar button span{display:none}.tabbar .ic{padding:0;background:none!important}
 .tabbar button[aria-selected=true]{flex:2.2;background:var(--cocoa);color:var(--ivory)}.tabbar button[aria-selected=true] span{display:inline}
 .fab{bottom:calc(100px + env(safe-area-inset-bottom))}#pane{padding-bottom:180px}.savebar{bottom:96px}}
+
+.story{display:grid;gap:var(--s4);max-width:640px}.story .card2 h3{margin:0 0 var(--s4)}.story .inp{width:100%}
+.sis{display:grid;grid-template-columns:88px 1fr;gap:var(--s3);margin-bottom:var(--s4)}.sis .inp{margin-bottom:8px}
+.pick{aspect-ratio:4/5;align-self:start;display:grid;place-items:center;text-align:center;font-size:13px;border:1px dashed var(--gold);border-radius:8px;overflow:hidden;cursor:pointer}.pick img,.gl img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-bottom:var(--s4)}.gl p{display:flex;justify-content:space-between;margin:0}

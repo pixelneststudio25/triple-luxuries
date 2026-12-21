@@ -24,3 +24,10 @@
 .car__a{top:calc(50% - 22px)}.car__a--p{left:12px}.car__a--n{right:12px}.car__pp{right:12px;bottom:16px}
 .car__a svg,.car__pp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25}
 .car__bar{position:absolute;left:0;right:0;bottom:0;height:3px}.car__bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}.car__bar i.run{animation:carfill 6.5s linear forwards}@keyframes carfill{to{transform:scaleX(1)}}
+
+.st{display:grid;gap:var(--s8);padding-bottom:var(--s8)}.st>*{min-width:0}
+.st__open{font:400 clamp(28px,6vw,44px)/1.25 'Cormorant Garamond',serif;max-width:22ch;margin:0}
+.st .ph{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--blush);border-radius:4px}.st .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st__three{display:grid;gap:var(--s6)}@media(min-width:768px){.st__three{grid-template-columns:repeat(3,1fr)}}
+.st__text{max-width:62ch;margin:0}.st__verse{margin:0;padding:var(--s6) 0;border-block:1px solid var(--gold);text-align:center;font:italic 400 28px 'Cormorant Garamond',serif}.st__verse cite{display:block;font:400 14px var(--sans);margin-top:var(--s3)}
+.st__gal{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}@media(min-width:768px){.st__gal{grid-template-columns:repeat(4,1fr)}}.st__gal figure{margin:0}.st__gal figcaption{font-size:14px;color:var(--cocoa-soft)}
