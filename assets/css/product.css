@@ -31,3 +31,5 @@
 .st__three{display:grid;gap:var(--s6)}@media(min-width:768px){.st__three{grid-template-columns:repeat(3,1fr)}}
 .st__text{max-width:62ch;margin:0}.st__verse{margin:0;padding:var(--s6) 0;border-block:1px solid var(--gold);text-align:center;font:italic 400 28px 'Cormorant Garamond',serif}.st__verse cite{display:block;font:400 14px var(--sans);margin-top:var(--s3)}
 .st__gal{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}@media(min-width:768px){.st__gal{grid-template-columns:repeat(4,1fr)}}.st__gal figure{margin:0}.st__gal figcaption{font-size:14px;color:var(--cocoa-soft)}
+
+.ct{display:grid;gap:var(--s8);padding-bottom:var(--s8)}@media(min-width:900px){.ct{grid-template-columns:1fr 1fr;align-items:start}}.ct li{margin-bottom:var(--s2)}.ct .inp{width:100%}.ct form .btn{width:100%}

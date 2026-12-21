@@ -1,1 +1,1 @@
-{"cleanUrls":true,"rewrites":[{"source":"/shop/:room","destination":"/shop/index.html"},{"source":"/product/:slug","destination":"/product/index.html"}]}
+{"cleanUrls":true,"rewrites":[{"source":"/shop/:room","destination":"/shop"},{"source":"/p/:slug","destination":"/api/product?s=:slug"},{"source":"/product/:slug","destination":"/product"}]}
