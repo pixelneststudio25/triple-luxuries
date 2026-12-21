@@ -2,7 +2,7 @@
 const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',CHEV='<svg class="dd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
 const FOC='a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
 export const Modal={
-  open({title='',html='',node,footer='',variant='auto',onClose}={}){
+  open({title='',html='',node,footer='',variant='auto',onClose,guard}={}){
     const v=variant==='auto'?(matchMedia('(max-width:639px)').matches?'sheet':'dialog'):variant,id='md'+Math.random().toString(36).slice(2,7);
     const el=document.createElement('div');el.className='md md--'+v;
     el.innerHTML=`<div class="md__bg" data-modal-close></div><div class="md__panel" role="dialog" aria-modal="true" aria-labelledby="${id}" tabindex="-1"><span class="md__grab"></span><header class="md__head"><h2 id="${id}">${title}</h2><button class="ico" data-modal-close aria-label="Close">${X}</button></header><div class="md__body"></div>${footer?`<footer class="md__foot">${footer}</footer>`:''}</div>`;
@@ -11,7 +11,7 @@ export const Modal={
     const touched=[...document.body.children].filter(c=>!c.inert&&!c.classList.contains('toasts'));touched.forEach(c=>c.inert=true);
     document.body.append(el);document.body.style.paddingRight=(innerWidth-document.documentElement.clientWidth)+'px';document.body.classList.add('lock');
     requestAnimationFrame(()=>{el.classList.add('is-open');panel.focus()});
-    let closed=false;const close=(val=false)=>{if(closed)return;closed=true;el.classList.remove('is-open');el.classList.add('is-out');
+    let closed=false,asking=false;const close=async(val=false)=>{if(closed||asking)return;if(val===false&&guard){asking=true;const ok=await guard();asking=false;if(!ok)return}closed=true;el.classList.remove('is-open');el.classList.add('is-out');
       setTimeout(()=>{el.remove();touched.forEach(c=>c.inert=false);if(!document.querySelector('.md')){document.body.classList.remove('lock');document.body.style.paddingRight=''}prev?.focus?.();onClose?.(val);resolve(val)},260)};
     el.addEventListener('click',e=>{const b=e.target.closest('[data-val]');if(b)return close(b.dataset.val);if(e.target.closest('[data-modal-close]'))close(false)});
     el.addEventListener('keydown',e=>{if(e.key==='Escape'&&[...document.querySelectorAll('.md')].pop()===el){e.stopPropagation();close(false)}
@@ -26,7 +26,7 @@ export const Modal={
   confirm({title='Are you sure?',message='',confirm='Confirm',cancel='Cancel',danger=false}={}){
     return Modal.open({title,html:`<p>${message}</p>`,footer:`<button class="btn btn--ghost" data-val="0">${cancel}</button><button class="btn${danger?' btn--danger':''}" data-val="1">${confirm}</button>`}).done.then(v=>v==='1')}
 };
-export async function busy(b,fn){if(!b)return fn();if(b.classList.contains('is-busy'))return;b.classList.add('is-busy');b.setAttribute('aria-busy','true');try{return await fn()}finally{b.classList.remove('is-busy');b.removeAttribute('aria-busy')}}
+export async function busy(b,fn){if(!b)return fn();if(b.classList.contains('is-busy'))return;b.classList.add('is-busy');b.setAttribute('aria-busy','true');try{const[r]=await Promise.all([fn(),new Promise(r=>setTimeout(r,500))]);return r}finally{b.classList.remove('is-busy');b.removeAttribute('aria-busy')}}
 export function toast(msg,{undo=false,ms=4000}={}){
   let c=document.querySelector('.toasts');if(!c){c=document.createElement('div');c.className='toasts';c.setAttribute('aria-live','polite');document.body.append(c)}
   const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${msg}</span>${undo?'<button data-u>Undo</button>':''}`;c.append(t);requestAnimationFrame(()=>t.classList.add('is-in'));

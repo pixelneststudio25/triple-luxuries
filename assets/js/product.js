@@ -1,5 +1,5 @@
-import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc}from'./card.js';import{gallery}from'./gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';
-const $=s=>document.querySelector(s),root=$('#pdp');let p,qty=1,gift=false,note='',colour='';
+import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc,img}from'./card.js';import{gallery}from'./gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';
+const $=s=>document.querySelector(s),root=$('#pdp');let p,qty=1,gift=false,note='',colour='',slide;
 const slugOf=()=>new URLSearchParams(location.search).get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());
 const bg=i=>photo(p,i);
 const readyBy=()=>{const d=new Date();d.setDate(d.getDate()+5);return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
@@ -19,12 +19,12 @@ ${out||cloth?'':`<div class="row2"><div class="step" role="group" aria-label="Qu
 <section class="section" style="padding-block:var(--s7) 0"><h2>You might also like</h2><div class="grid">${rel.map(card).join('')}</div></section>${rv.length?`<section class="section" style="padding-block:0"><h2>Recently viewed</h2><div class="grid">${rv.map(card).join('')}</div></section>`:''}`;
   const bar=document.querySelector('.pbar')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'pbar'}));
   bar.innerHTML=`<div class="ph" style="width:44px;background:${photo(p)}"></div><b>${naira(p.price)}</b><a class="btn" id="wa2" target="_blank" rel="noopener" href="#">${out?'Notify me':cloth?'Discuss on WhatsApp':'Order on WhatsApp'}</a>`;
-  gallery($('#gm'),$('.gal__thumbs'),[...Array(n).keys()].map(bg));
+  slide=gallery($('#gm'),$('.gal__thumbs'),[...Array(n).keys()].map(bg),(p.images||[]).map(u=>u.replace('/upload/','/upload/w_1600,f_auto,q_auto/')));
   upd();new IntersectionObserver(([e])=>bar.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#wa'));document.querySelectorAll('.reveal').forEach(x=>x.classList.add('is-in'));
   document.querySelectorAll('.card').forEach(c=>c.classList.add('is-in'));}
 function upd(){const a=out=>p.status==='sold-out'?msgNotify(p):p.room==='shaloms-creations'?msgMeasure(p,colour):msgProduct(p,{qty,gift,note,colour});[$('#wa'),$('#wa2')].forEach(x=>x&&(x.href=waLink(a())))}
 document.addEventListener('click',async e=>{const t=e.target;
-  const sw=t.closest('.sw-b');if(sw){colour=p.colours[+sw.dataset.c].name;$('#cn').textContent=colour;document.querySelectorAll('.sw-b').forEach(x=>x.setAttribute('aria-checked',x===sw));upd()}
+  const sw=t.closest('.sw-b');if(sw){colour=p.colours[+sw.dataset.c].name;$('#cn').textContent=colour;document.querySelectorAll('.sw-b').forEach(x=>x.setAttribute('aria-checked',x===sw));const k=(p.images||[]).indexOf(p.colours[+sw.dataset.c].photo);if(k>-1)slide(k);upd()}
   if(t.closest('#inc')){qty=Math.min(20,qty+1);$('#q').textContent=qty;upd()}if(t.closest('#dec')){qty=Math.max(1,qty-1);$('#q').textContent=qty;upd()}
   if(t.closest('#save'))Picks.add('p:'+p.slug+(colour?'|'+colour:''),qty);
   if(t.closest('#guide'))Modal.open({title:'How to measure',html:'<ol class="guide"><li><b>Bust:</b> around the fullest part, tape level under the arms.</li><li><b>Waist:</b> around the narrowest part, usually just above the navel.</li><li><b>Hips:</b> around the fullest part, about 20 cm below the waist.</li><li><b>Length:</b> from the shoulder down to where you want the piece to end.</li></ol><p style="margin-top:var(--s3)">Send these in the chat with a photo of a piece you love the fit of.</p>',footer:'<button class="btn" data-modal-close>Got it</button>'});
