@@ -1,3 +1,4 @@
+import{configured,firebaseConfig}from'./config.js';
 // Dummy catalogue (Phase 1a). Phase 1b replaces this with Firestore reads. Every item is flagged dummy.
 const S=(n,hex,p,f)=>({name:n+' scrunchie',room:'triple-crochet',category:'Scrunchies',colour:n.split(' ')[0]==='Rosé'?'Rose':n.split(' ')[0],hex,price:p,origin:'handmade',featured:f});
 const raw=[
@@ -15,8 +16,18 @@ S('Lilac Haze','#C9B6D9',1000),S('Plum Night','#5B3A55',1500),S('Honey Butter','
 {name:'Crochet mini bag',room:'accessories',category:'Bags',colour:'Cocoa',hex:'#6B3F2C',price:7500,origin:'handmade',featured:1},
 {name:'Charm hoop earrings',room:'accessories',category:'Earrings',colour:'Gold',hex:'#D9BE8C',price:3000,origin:'curated'},
 {name:'Velvet claw clip',room:'accessories',category:'Headbands',colour:'Plum',hex:'#5B3A55',price:2000,origin:'curated'}];
-export const products=raw.map((p,i)=>({id:'d'+i,slug:p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),dummy:true,status:'made-to-order',...p}));
+const dummy=raw.map((p,i)=>({id:'d'+i,slug:p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),dummy:true,status:'made-to-order',...p}));
 export const rooms={'triple-crochet':{name:'Triple Crochet',tag:'Softly made, beautifully worn'},'shaloms-creations':{name:"Shalom\u2019s Creations",tag:'Stitched to fit you'},accessories:{name:'Accessories',tag:'The finishing touches'}};
-export const bundles=[{slug:'the-blush-edit',name:'The Blush Edit',room:'triple-crochet',price:2600,blurb:'Three soft pinks for every mood.',items:['Rosé Satin scrunchie','Blush Cloud scrunchie','Peach Bellini scrunchie']},
+const dummyB=[{slug:'the-blush-edit',name:'The Blush Edit',room:'triple-crochet',price:2600,blurb:'Three soft pinks for every mood.',items:['Rosé Satin scrunchie','Blush Cloud scrunchie','Peach Bellini scrunchie']},
 {slug:'the-cocoa-edit',name:'The Cocoa Edit',room:'triple-crochet',price:3800,blurb:'Deep, warm neutrals that go with everything.',items:['Cocoa Velvet scrunchie','Mocha Twist scrunchie','Plum Night scrunchie','Honey Butter scrunchie']}];
-export const bundleOf=b=>{const its=b.items.map(n=>products.find(p=>p.name===n)),orig=its.reduce((t,p)=>t+p.price,0);return{...b,its,orig,saves:orig-b.price}};
+const FS=`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+const val=v=>'stringValue'in v?v.stringValue:'integerValue'in v?+v.integerValue:'doubleValue'in v?v.doubleValue:'booleanValue'in v?v.booleanValue:'arrayValue'in v?(v.arrayValue.values||[]).map(val):'mapValue'in v?obj(v.mapValue.fields||{}):'timestampValue'in v?v.timestampValue:null;
+const obj=f=>Object.fromEntries(Object.entries(f).map(([k,v])=>[k,val(v)]));
+async function col(n){let out=[],tok='';do{const r=await fetch(`${FS}/${n}?pageSize=300${tok?'&pageToken='+tok:''}`);if(!r.ok)throw 0;const j=await r.json();out.push(...(j.documents||[]).map(d=>({id:d.name.split('/').pop(),...obj(d.fields||{})})));tok=j.nextPageToken}while(tok);return out}
+async function live(){if(!configured)return null;const C='tl-live';try{const c=JSON.parse(localStorage.getItem(C));if(c&&Date.now()-c.t<60000)return c}catch(_){}
+  try{const[p,b,st]=await Promise.race([Promise.all([col('products'),col('bundles'),col('settings')]),new Promise((_,j)=>setTimeout(j,2500))]);const d={t:Date.now(),p,b,s:st.find(x=>x.id==='site')||{}};try{localStorage.setItem(C,JSON.stringify(d))}catch(_){}return d}catch(_){try{return JSON.parse(localStorage.getItem(C))}catch(_){return null}}}
+export const LIVE=await live();
+export const dummyProducts=dummy,dummyBundles=dummyB;
+export const products=LIVE?.p?.length?LIVE.p.filter(p=>!p.hidden).map(p=>({...p,slug:p.slug||p.id,hex:p.hex||'#E8B9BE',status:p.status||'made-to-order',price:+p.price||0})):dummy;
+export const bundles=LIVE?.p?.length?(LIVE.b||[]).filter(b=>!b.hidden).map(b=>({...b,slug:b.slug||b.id,price:+b.price||0,items:b.items||[]})):dummyB;
+export const bundleOf=b=>{const its=b.items.map(n=>products.find(p=>p.name===n)).filter(Boolean),orig=its.reduce((t,p)=>t+p.price,0);return{...b,its,orig,saves:orig-b.price}};

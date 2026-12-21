@@ -17,5 +17,5 @@ let sy=0;sheet.addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive
 sheet.addEventListener('touchend',e=>{if(sheet.scrollTop===0&&sy-e.changedTouches[0].clientY>90)closeSheet()});
 matchMedia('(min-width:1024px)').addEventListener('change',e=>e.matches&&closeSheet());
 // Announcement bar: dismiss remembered for the session
-const ab=$('.announce');try{if(sessionStorage.getItem('tl-ann'))ab.remove(),document.body.classList.add('no-announce')}catch(_){}
-$('.announce button').addEventListener('click',()=>{ab.remove();document.documentElement.style.setProperty('--announce-h','0px');document.body.classList.add('no-announce');try{sessionStorage.setItem('tl-ann',1)}catch(_){}});
+const ab=$('.announce');try{if(sessionStorage.getItem('tl-ann'))ab?.remove(),document.body.classList.add('no-announce')}catch(_){}
+$('.announce button')?.addEventListener('click',()=>{ab?.remove();document.documentElement.style.setProperty('--announce-h','0px');document.body.classList.add('no-announce');try{sessionStorage.setItem('tl-ann',1)}catch(_){}});

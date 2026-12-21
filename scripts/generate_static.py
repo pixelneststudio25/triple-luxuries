@@ -2,9 +2,9 @@
 """Generates real pages so no rewrite rules are needed: /product/<slug>/ and /shop/<room>/.
 Run from the project root after changing assets/js/data.js:  python3 scripts/generate_static.py"""
 import json,os,re,shutil,subprocess
-shutil.copy('assets/js/data.js','/tmp/_data.mjs')
-js="import{products,rooms}from'/tmp/_data.mjs';console.log(JSON.stringify({p:products,r:Object.keys(rooms)}))"
-d=json.loads(subprocess.check_output(['node','--input-type=module','-e',js]))
+os.makedirs('/tmp/_gen',exist_ok=True);shutil.copy('assets/js/data.js','/tmp/_gen/data.mjs');shutil.copy('assets/js/config.js','/tmp/_gen/config.js')
+js="import{dummyProducts,rooms}from'/tmp/_gen/data.mjs';console.log(JSON.stringify({p:dummyProducts,r:Object.keys(rooms)}))"
+d=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd='/tmp/_gen'))
 def deepen(h):return h.replace('../assets/','../../assets/')
 prod=open('product/index.html').read();shop=open('shop/index.html').read()
 for r in d['r']:
