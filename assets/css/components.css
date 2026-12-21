@@ -63,6 +63,7 @@ body.lock{overflow:hidden}
 .zm{overflow:auto;height:100%;cursor:zoom-in}.zm img{display:block;width:100%}.zm.in{cursor:zoom-out}.zm.in img{width:250%;max-width:none}.car{cursor:zoom-in}
 
 .btn{text-align:center;line-height:1.4}.bi{width:18px;height:18px;flex:none;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.linkbtn .bi{vertical-align:-4px}
+.ftr__grid a .bi,.igs a .bi{width:15px;height:15px;margin-right:6px;vertical-align:-3px}
 .sheet .seg{display:flex;width:100%}.sheet .seg button{flex:1;min-height:44px}
 :root{--announce-h:0px!important}.announce{display:none}
 .note{font:400 22px/1.5 'Cormorant Garamond',serif;text-align:center}.note__bar{display:block;height:2px;background:var(--gold);transform-origin:left;animation:drain 8s linear forwards}@keyframes drain{to{transform:scaleX(0)}}

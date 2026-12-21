@@ -1,11 +1,10 @@
-import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc,img}from'./card.js';import{gallery}from'./gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';
+import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc,img}from'./card.js';import{gallery}from'./gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';import{Icon}from'./icons.js';
 const $=s=>document.querySelector(s),root=$('#pdp');let p,qty=1,gift=false,note='',colour='',slide;
 const slugOf=()=>new URLSearchParams(location.search).get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());
 const full=u=>u.replace('/upload/','/upload/c_limit,w_1400,h_1400,f_auto,q_auto/'),bg=i=>p.images?.length?`url('${full(p.images[i%p.images.length])}') center/contain no-repeat var(--blush)`:photo(p,i);
 const readyBy=()=>{const d=new Date();d.setDate(d.getDate()+5);return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
 function recent(){let r=[];try{r=JSON.parse(localStorage.getItem('tl-recent'))||[]}catch(_){}r=[p.slug,...r.filter(s=>s!==p.slug)].slice(0,6);try{localStorage.setItem('tl-recent',JSON.stringify(r))}catch(_){}return r.filter(s=>s!==p.slug).map(s=>products.find(x=>x.slug===s)).filter(Boolean).slice(0,4)}
-const I=d=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,
-  IC={chat:I('M4 20l1.5-4A8 8 0 1112 20a8 8 0 01-4-1zM9 9c0 3 3 6 6 6'),bell:I('M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4'),heart:I('M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z'),ruler:I('M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2'),share:I('M12 15V3M8 7l4-4 4 4M5 12v9h14v-9')};
+const IC={chat:Icon.whatsapp,bell:Icon.bell,heart:Icon.heart,ruler:Icon.ruler,share:Icon.share};
 function view(slug){p=products.find(x=>x.slug===slug);if(!p){root.innerHTML='<div class="empty"><h1>'+(failed?'We could not load this piece':'We could not find that piece')+'</h1><p>'+(failed?'Check your connection and refresh.':'But the rooms are right here.')+'</p><a class="btn" href="/shop">Browse all pieces</a></div>';return}
   qty=1;gift=false;note='';colour=p.colours[0]?.name||'';document.title=p.name+' | Triple Luxuries';
   const n=p.images?.length||4,out=p.status==='sold-out',cloth=p.room==='shaloms-creations',cs=p.colours;
