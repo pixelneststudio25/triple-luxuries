@@ -26,6 +26,7 @@ export const Modal={
   confirm({title='Are you sure?',message='',confirm='Confirm',cancel='Cancel',danger=false}={}){
     return Modal.open({title,html:`<p>${message}</p>`,footer:`<button class="btn btn--ghost" data-val="0">${cancel}</button><button class="btn${danger?' btn--danger':''}" data-val="1">${confirm}</button>`}).done.then(v=>v==='1')}
 };
+export async function busy(b,fn){if(!b)return fn();if(b.classList.contains('is-busy'))return;b.classList.add('is-busy');b.setAttribute('aria-busy','true');try{return await fn()}finally{b.classList.remove('is-busy');b.removeAttribute('aria-busy')}}
 export function toast(msg,{undo=false,ms=4000}={}){
   let c=document.querySelector('.toasts');if(!c){c=document.createElement('div');c.className='toasts';c.setAttribute('aria-live','polite');document.body.append(c)}
   const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${msg}</span>${undo?'<button data-u>Undo</button>':''}`;c.append(t);requestAnimationFrame(()=>t.classList.add('is-in'));

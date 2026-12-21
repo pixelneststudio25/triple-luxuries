@@ -12,3 +12,7 @@
 .chk{max-height:220px;overflow:auto;border:1px solid var(--line);padding:var(--s2) var(--s3)}
 
 .colr{display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s2)}.colr input[type=color]{width:52px;height:52px;flex:none;border:0;background:none;padding:0}.colr .inp{flex:1;min-width:0}
+
+.upq{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s3)}.upq:empty{display:none}
+.upq>div{text-align:center;font-size:12px}.upq img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:.55}
+.upq .pg{height:4px;background:var(--line);margin:6px 0}.upq .pg i{display:block;height:100%;width:0;background:var(--gold);transition:width 200ms}

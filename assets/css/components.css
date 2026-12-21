@@ -44,3 +44,11 @@ body.lock{overflow:hidden}
 .switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--cocoa-soft);transition:transform 300ms var(--ease-out),background 300ms}
 .switch input:checked+i{background:var(--gold);border-color:var(--gold)}.switch input:checked+i::after{transform:translateX(20px);background:var(--ivory)}
 .check input:focus-visible+i,.radio input:focus-visible+i,.switch input:focus-visible+i{outline:2px solid var(--gold);outline-offset:3px}
+
+@keyframes spin{to{transform:rotate(1turn)}}
+.is-busy{position:relative;color:transparent!important;pointer-events:none}
+.is-busy>*{visibility:hidden}
+.is-busy::after,#grid:empty::after,#bd:empty::after,#pdp:empty::after,#app:empty::after,[data-featured]:empty::after{content:'';width:28px;height:28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--gold) 30%,transparent);border-top-color:var(--gold);animation:spin .8s linear infinite;box-sizing:border-box}
+.is-busy::after{position:absolute;inset:0;margin:auto;width:20px;height:20px}
+#grid:empty::after,[data-featured]:empty::after{grid-column:1/-1;justify-self:center;margin:48px 0}
+#bd:empty::after,#pdp:empty::after,#app:empty::after{display:block;margin:96px auto}
