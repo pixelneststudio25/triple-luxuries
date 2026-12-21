@@ -43,3 +43,23 @@
 .adm~.toasts,body:has(.adm) .toasts{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto}
 body:has(.adm) .toast{transform:translateY(-12px)}body:has(.adm) .toast.is-in{transform:none}
 .savebar{bottom:80px}.fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+
+.ph1 h1{font-size:32px;margin:0}.ph1 p{margin:4px 0 var(--s5);color:var(--cocoa-soft)}
+.cards{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card2{border:1px solid var(--line);border-radius:12px;padding:var(--s5);background:color-mix(in srgb,var(--blush) 30%,transparent)}
+#sf{display:grid;gap:var(--s4);max-width:560px}#sf .card2 h3{margin:0 0 var(--s4)}#sf .inp{width:100%}
+.bdl__t{display:block;width:100%;background:none;border:0;padding:0;margin-bottom:var(--s3);color:inherit;font:inherit;text-align:left;cursor:pointer}.bdl__t b{display:block;font:500 24px 'Cormorant Garamond',Georgia,serif}.bdl__t small,.bdl__t em{display:block;color:var(--cocoa-soft)}.bdl__t em{color:var(--cocoa);font-style:normal;margin-top:4px}
+.stack{display:flex;margin-bottom:var(--s3);min-height:80px}.stack .ph{width:64px;aspect-ratio:4/5;overflow:hidden;border:2px solid var(--ivory);border-radius:8px;margin-right:-14px;background:var(--blush)}.stack img{width:100%;height:100%;object-fit:cover}
+.btn--warn,.selbar .warn,.warn{color:var(--danger)!important;border-color:var(--danger)}
+[data-key]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.arow.is-sel,.card2.is-sel{background:var(--blush);outline:2px solid var(--gold);outline-offset:-2px;border-radius:12px}
+.selecting .switch,.selecting .fab,.selecting .tabbar{visibility:hidden}
+.selbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:auto;padding:var(--s3);border:1px solid var(--gold);border-radius:20px;background:var(--ivory);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.selbar>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.selbar>div+div{margin-top:8px}.selbar b{flex:1}
+.selbar button{position:relative;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--cocoa);font:500 13px var(--sans);cursor:pointer}
+@media(max-width:639px){
+.tabbar{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));padding:8px;gap:4px;max-width:400px;margin:auto;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;background:color-mix(in srgb,var(--ivory) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.tabbar button{flex:1;flex-direction:row;justify-content:center;gap:8px;min-height:52px;padding:0;border-radius:99px;transition:flex 350ms var(--ease-out),background 250ms,color 250ms}
+.tabbar button span{display:none}.tabbar .ic{padding:0;background:none!important}
+.tabbar button[aria-selected=true]{flex:2.2;background:var(--cocoa);color:var(--ivory)}.tabbar button[aria-selected=true] span{display:inline}
+.fab{bottom:calc(100px + env(safe-area-inset-bottom))}#pane{padding-bottom:180px}.savebar{bottom:96px}}
