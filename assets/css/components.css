@@ -48,10 +48,16 @@ body.lock{overflow:hidden}
 @keyframes spin{to{transform:rotate(1turn)}}
 .is-busy{position:relative;color:transparent!important;pointer-events:none}
 .is-busy>*{visibility:hidden}
-.is-busy::after,#grid:empty::after,#bd:empty::after,#pdp:empty::after,[data-featured]:empty::after{content:'';width:28px;height:28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--gold) 30%,transparent);border-top-color:var(--gold);animation:spin .8s linear infinite;box-sizing:border-box}
+.is-busy::after,#bd:empty::after,#pdp:empty::after,[data-featured]:empty::after{content:'';width:28px;height:28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--gold) 30%,transparent);border-top-color:var(--gold);animation:spin .8s linear infinite;box-sizing:border-box}
 .is-busy::after{position:absolute;inset:0;margin:auto;width:20px;height:20px}
-#grid:empty::after,[data-featured]:empty::after{grid-column:1/-1;justify-self:center;margin:48px 0}
+[data-featured]:empty::after{grid-column:1/-1;justify-self:center;margin:48px 0}
 #bd:empty::after,#pdp:empty::after{display:block;margin:96px auto}
+.card.skel{pointer-events:none}
+.card.skel .card__img{background:linear-gradient(100deg,var(--blush) 20%,var(--ivory) 42%,var(--blush) 64%);background-size:200% 100%;animation:shimmer 1.6s ease-in-out infinite}
+.card.skel .ln{height:13px;border-radius:2px;background:var(--line);margin:var(--s3) 0 0;width:72%}
+.card.skel .ln.sm{width:38%;height:11px;margin-top:6px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.card.skel .card__img{animation:none}}
 
 .md--full{align-items:stretch;justify-content:center}.md--full .md__panel{width:min(720px,100%);max-height:none;height:100dvh;border-radius:0;opacity:0;transition:opacity 250ms}.md--full.is-open .md__panel{opacity:1}.md--full .md__foot .btn{flex:1}
 .zm{overflow:auto;height:100%;cursor:zoom-in}.zm img{display:block;width:100%}.zm.in{cursor:zoom-out}.zm.in img{width:250%;max-width:none}.car{cursor:zoom-in}
