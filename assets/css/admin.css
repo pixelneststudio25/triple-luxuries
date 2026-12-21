@@ -10,3 +10,5 @@
 .login{max-width:420px;margin:12vh auto;padding:0 var(--gutter)}.err{color:var(--danger);font-size:14px;min-height:20px}
 .hint{font-size:13px;color:var(--cocoa-soft)}.pre{display:flex;align-items:center;border:1px solid var(--line);padding-left:var(--s3)}.pre .inp{border:0}
 .chk{max-height:220px;overflow:auto;border:1px solid var(--line);padding:var(--s2) var(--s3)}
+
+.colr{display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s2)}.colr input[type=color]{width:52px;height:52px;flex:none;border:0;background:none;padding:0}.colr .inp{flex:1;min-width:0}
