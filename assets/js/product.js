@@ -1,7 +1,7 @@
 import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc,img}from'./card.js';import{gallery}from'./gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';
 const $=s=>document.querySelector(s),root=$('#pdp');let p,qty=1,gift=false,note='',colour='',slide;
 const slugOf=()=>new URLSearchParams(location.search).get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());
-const bg=i=>photo(p,i);
+const full=u=>u.replace('/upload/','/upload/c_limit,w_1400,h_1400,f_auto,q_auto/'),bg=i=>p.images?.length?`url('${full(p.images[i%p.images.length])}') center/contain no-repeat var(--blush)`:photo(p,i);
 const readyBy=()=>{const d=new Date();d.setDate(d.getDate()+5);return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
 function recent(){let r=[];try{r=JSON.parse(localStorage.getItem('tl-recent'))||[]}catch(_){}r=[p.slug,...r.filter(s=>s!==p.slug)].slice(0,6);try{localStorage.setItem('tl-recent',JSON.stringify(r))}catch(_){}return r.filter(s=>s!==p.slug).map(s=>products.find(x=>x.slug===s)).filter(Boolean).slice(0,4)}
 function view(slug){p=products.find(x=>x.slug===slug);if(!p){root.innerHTML='<div class="empty"><h1>'+(failed?'We could not load this piece':'We could not find that piece')+'</h1><p>'+(failed?'Check your connection and refresh.':'But the rooms are right here.')+'</p><a class="btn" href="/shop">Browse all pieces</a></div>';return}
@@ -20,6 +20,7 @@ ${out||cloth?'':`<div class="row2"><div class="step" role="group" aria-label="Qu
   const bar=document.querySelector('.pbar')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'pbar'}));
   bar.innerHTML=`<div class="ph" style="width:44px;background:${photo(p)}"></div><b>${naira(p.price)}</b><a class="btn" id="wa2" target="_blank" rel="noopener" href="#">${out?'Notify me':cloth?'Discuss on WhatsApp':'Order on WhatsApp'}</a>`;
   slide=gallery($('#gm'),$('.gal__thumbs'),[...Array(n).keys()].map(bg),(p.images||[]).map(u=>u.replace('/upload/','/upload/w_1600,f_auto,q_auto/')));
+  if(p.images?.[0]){const im=new Image(),cur=p;im.onload=()=>{if(p===cur)$('#gm').style.aspectRatio=Math.max(.6,Math.min(1.8,im.naturalWidth/im.naturalHeight))};im.src=full(p.images[0])}
   upd();new IntersectionObserver(([e])=>bar.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#wa'));document.querySelectorAll('.reveal').forEach(x=>x.classList.add('is-in'));
   document.querySelectorAll('.card').forEach(c=>c.classList.add('is-in'));}
 function upd(){const a=out=>p.status==='sold-out'?msgNotify(p):p.room==='shaloms-creations'?msgMeasure(p,colour):msgProduct(p,{qty,gift,note,colour});[$('#wa'),$('#wa2')].forEach(x=>x&&(x.href=waLink(a())))}

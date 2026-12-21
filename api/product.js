@@ -11,7 +11,7 @@ module.exports=async(req,res)=>{
       const name=f.name?.stringValue||'Triple Luxuries',price=Number(f.price?.integerValue??f.price?.doubleValue??0);
       const title=`${name}, \u20A6${price.toLocaleString('en-NG')} | Triple Luxuries`,desc=f.description?.stringValue||'Made with care in Abuja.';
       const first=f.images?.arrayValue?.values?.[0]?.stringValue;
-      const image=first?first.replace('/upload/','/upload/c_pad,w_1200,h_630,b_rgb:FFFBF5,f_jpg,q_auto/'):origin+'/og-default.png';
+      const image=first?first.replace('/upload/','/upload/c_limit,w_1200,h_1200,f_jpg,q_auto/'):origin+'/og-default.png';
       const tags=`<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(image)}"><meta property="og:url" content="${origin}/p/${slug}">`;
       html=html.replace(/<title>[\s\S]*?<\/title>|<meta (?:name="description"|property="og:(?:title|description|image|url)")[^>]*>/g,'').replace('<head>',()=>'<head>'+tags.replace(/^/,'<meta charset="utf-8">'));
   }}}catch(_){}
