@@ -31,3 +31,9 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#share')){const d={title:p.name,url:location.href};if(navigator.share)try{await navigator.share(d)}catch(_){}else{try{await navigator.clipboard.writeText(location.href);toast('Link copied')}catch(_){toast('Copy the link from the address bar')}}}});
 document.addEventListener('change',e=>{if(e.target.id==='gift'){gift=e.target.checked;$('#gn').hidden=!gift;upd()}});document.addEventListener('input',e=>{if(e.target.id==='gnote'){note=e.target.value;upd()}});
 addEventListener('popstate',()=>view(slugOf()));view(slugOf());
+// Phones and tablets: open on the details briefly, then glide up to the photos. Any touch or scroll cancels it.
+const info=$('.info'),nav=performance.getEntriesByType('navigation')[0];
+if(info&&nav?.type!=='back_forward'&&matchMedia('(max-width:899px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  history.scrollRestoration='manual';scrollTo({top:info.getBoundingClientRect().top+scrollY-($('.hdr')?.offsetHeight||64),behavior:'instant'});
+  const ev=['touchstart','wheel','keydown','pointerdown'],off=()=>ev.forEach(e=>removeEventListener(e,cancel)),cancel=()=>{clearTimeout(t);off()},t=setTimeout(()=>{off();scrollTo({top:0,behavior:'smooth'})},850);
+  ev.forEach(e=>addEventListener(e,cancel,{passive:true}))}
