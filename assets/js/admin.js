@@ -2,6 +2,7 @@ import{firebaseConfig,cloudinary,adminEmails,configured}from'./config.js';
 import{Modal,toast,dropdown,busy}from'./ui.js';
 import{dummyProducts,dummyBundles}from'./samples.js';import{storyDefault}from'./story-default.js';
 const app=document.getElementById('app'),$=(s,r=document)=>r.querySelector(s);
+const LOADER=app.querySelector('.aload')?.outerHTML||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugify=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const naira=n=>'\u20A6'+Number(n||0).toLocaleString('en-NG');
@@ -154,6 +155,5 @@ app.addEventListener('click',async e=>{const t=e.target;
   const sm=t.closest('[data-sample]');if(sm)await busy(sm,async()=>{try{for(const{id,...p}of dummyProducts)if(!P.some(x=>x.id===p.slug))await setDoc(doc(db,'products',p.slug),{...p,featured:!!p.featured,colours:[{name:p.colour,hex:p.hex}],images:[],hidden:false,dummy:true,createdAt:serverTimestamp()});
     for(const x of dummyBundles)if(!B.some(y=>y.id===x.slug))await setDoc(doc(db,'bundles',x.slug),{...x,items:x.items.map(n=>dummyProducts.find(p=>p.name===n).slug),hidden:false});toast('Sample products loaded')}catch(_){toast('Some samples did not load. Try again.')}clear();await load();pane()})});
 app.addEventListener('change',async e=>{const v=e.target.dataset?.vis;if(!v)return;const[c,id]=v.split(':'),hide=!e.target.checked,sw=e.target.closest('.switch');let failed=false;await busy(sw,async()=>{try{await updateDoc(doc(db,c,id),{hidden:hide})}catch(_){failed=true}});if(failed){e.target.checked=hide;toast('That did not save. Try again.');return}clear();(c==='products'?P:B).find(x=>x.id===id).hidden=hide;if(hide){const r=await toast('Hidden from the site',{undo:true});if(r==='undo'){try{await updateDoc(doc(db,c,id),{hidden:false})}catch(_){toast('Undo did not save.');return}clear();(c==='products'?P:B).find(x=>x.id===id).hidden=false;pane()}}});
-const LOADER=app.querySelector('.aload')?.outerHTML||'';
 onAuthStateChanged(auth,async u=>{if(!u){login();return}if(!adminEmails.includes(u.email)){await signOut(auth);login('That account does not have admin access.');return}app.innerHTML=LOADER;try{await load()}catch(_){app.innerHTML='<div class="login"><h1>Could not load your shop</h1><p>Check your connection, then try again. Nothing has changed.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}shell()});
 }
