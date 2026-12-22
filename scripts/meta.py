@@ -23,7 +23,7 @@ for f in list(P)+glob.glob('product/*/index.html'):
     url=SITE+('/'+f[:-len('index.html')]).rstrip('/') if f!='index.html' else SITE+'/'
     e=lambda v:html.escape(v,quote=True)
     tags=f'<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">'
-    for k,v in [('site_name','Triple Luxuries'),('type',kind),('title',title),('description',desc),('url',url),('image',SITE+img+'?v=3'),('image:width','1200'),('image:height','630'),('image:alt',title),('locale','en_NG')]:tags+=f'<meta property="og:{k}" content="{e(v)}">'
+    for k,v in [('site_name','Triple Luxuries'),('type',kind),('title',title),('description',desc),('url',url),('image',SITE+img+'?v=4'),('image:width','1200'),('image:height','630'),('image:alt',title),('locale','en_NG')]:tags+=f'<meta property="og:{k}" content="{e(v)}">'
     tags+='<meta name="twitter:card" content="summary_large_image">'
     i=s.index('<title>');s=s[:i]+'\0'+s[i:];s=re.sub(STRIP,'',s,flags=re.S).replace('\0',tags)
     open(f,'w',encoding='utf-8').write(s)

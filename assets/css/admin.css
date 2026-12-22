@@ -81,3 +81,8 @@ body:has(.adm) .toast{transform:translateY(-12px)}body:has(.adm) .toast.is-in{tr
 /* Headings and bold names use the website's serif */
 .md h2,.md h3,.adm h1,.adm h2,.adm h3,.adm b,.md b,.hd__s{font-family:var(--head)}
 .arow__t b,.selbar b{font-size:20px;font-weight:600;line-height:1.2}
+:root{--head:'Newsreader',Georgia,serif}
+#tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+#tgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin-bottom:6px}
+#tgrid .inp{width:100%}
+#tgrid p{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}

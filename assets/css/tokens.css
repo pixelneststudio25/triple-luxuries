@@ -1,6 +1,6 @@
 :root{
   --ivory:#FFFBF5;--blush:#F3DEDA;--rose:#C98592;--gold:#B8955A;--cocoa:#4A2A1B;--cocoa-soft:#7A5440;--line:rgba(74,42,27,.15);
-  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--head:'Newsreader',Georgia,serif;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--head:var(--serif);
   --ease-out:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1);
   --t-instant:120ms;--t-quick:240ms;--t-base:400ms;--t-slow:700ms;
   --gutter:clamp(16px,4vw,80px);--maxw:1280px;--header-h:64px;--announce-h:36px;

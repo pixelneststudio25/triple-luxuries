@@ -132,7 +132,7 @@ body.hdr-off .bar{top:0}
 .mslides,.mbar,.mpause{display:none}
 @media(max-width:767px){
  .strands,.thread{display:none}.mslides,.mbar{display:block}.mbar{display:flex}.mpause{display:grid}
- .mslides{position:absolute;inset:0}.mslide{position:absolute;inset:0;background:linear-gradient(to top,rgba(24,13,8,.8),rgba(24,13,8,.12) 58%,rgba(24,13,8,.35)),var(--img,none),var(--fb);background-size:cover;background-position:center;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity 1400ms var(--ease-io),transform 0s 1400ms,visibility 0s 1400ms}
+ .mslides{position:absolute;inset:0}.mslide{position:absolute;inset:0;background:linear-gradient(rgba(42,16,18,.3),rgba(42,16,18,.3)),linear-gradient(to top,rgba(24,13,8,.8),rgba(24,13,8,.12) 58%,rgba(24,13,8,.35)),var(--img,none),var(--fb);background-size:cover;background-position:center;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity 1400ms var(--ease-io),transform 0s 1400ms,visibility 0s 1400ms}
  .mslide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity 1400ms var(--ease-io),transform 7400ms linear,visibility 0s}
  .mcap{position:absolute;left:var(--gutter);top:60px;max-width:70%}.mcap b{display:block;font:500 24px/1.1 var(--serif)}.mcap small{display:block;font-size:13px;opacity:.92;margin:2px 0 var(--s2)}.mcap a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #D9BE8C}
  .mbar{position:absolute;z-index:3;top:10px;left:var(--gutter);right:var(--gutter);gap:6px}.mbar button{flex:1;height:24px;background:none;border:0;padding:0;position:relative;cursor:pointer}

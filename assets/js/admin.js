@@ -51,7 +51,7 @@ function storyPane(el){T.home??=['','','',''];T.brand??={label:'',heading:'',str
   <section class="card2">${head('Gallery','Shown on the Gallery page.')}<div class="gl">${T.gallery.map((g,i)=>`<div>${th(g.url)}<input class="inp" aria-label="Caption" placeholder="Caption" data-c="${i}" value="${esc(g.caption)}"><p>${i?`<button type="button" class="linkbtn" data-gm="${i}">Move up</button>`:'<span></span>'}<button type="button" class="linkbtn warn" data-gx="${i}">Remove</button></p></div>`).join('')}${slot('g','','Add photos')}</div></section></div><div class="savebar"${changed?'':' hidden'}><button type="button" class="btn" id="t-save">Save pages</button></div>`;el.querySelector('[data-up="g"]').multiple=true};
   const mark=()=>{changed=true;const s=el.querySelector('.savebar');if(s)s.hidden=false};
   el.oninput=e=>{if(tab!=='story')return;const d=e.target.dataset;if(d.t)T[d.t]=e.target.value;else if(d.n)T.sisters[d.n].name=e.target.value;else if(d.b)T.sisters[d.b].bio=e.target.value;else if(d.c)T.gallery[d.c].caption=e.target.value;else if(d.bl)T.brand.label=e.target.value;else if(d.bh)T.brand.heading=e.target.value;else if(d.bs)T.brand.strands[d.bs]=e.target.value;else return;mark()};
-  el.onchange=async e=>{const k=e.target.dataset.up;if(tab!=='story'||!k)return;const files=[...e.target.files];e.target.value='';let n=0,bad=0;
+  el.onchange=async e=>{const k=e.target.dataset.up;if(tab!=='story'||!k)return;const files=[...e.target.files];e.target.value='';if(k==='g')return tray(files);let n=0,bad=0;
     const show=(p,t)=>{const s=el.querySelector(`[data-slot="${k}"]`);if(!s)return;let o=s.querySelector('.ring');if(!o){o=document.createElement('span');o.className='ring';o.setAttribute('role','status');s.append(o)}o.style.setProperty('--p',p);o.innerHTML=`<b>${p}%</b><small>${t}</small>`};
     for(const f of files){n++;const t=files.length>1?`${n} of ${files.length}`:'Uploading';try{show(0,'Preparing');const url=await send(await prep(f),'pages',r=>show(Math.round(r*100),r<1?t:'Finishing'));
       if(k==='g')T.gallery.push({url,caption:''});else if(k[0]==='h')T.home[+k[1]]=url;else T.sisters[+k[1]].photo=url;changed=true}catch(_){bad++}}
@@ -59,6 +59,25 @@ function storyPane(el){T.home??=['','','',''];T.brand??={label:'',heading:'',str
   el.onclick=e=>{if(tab!=='story')return;const x=e.target.closest('[data-gx]'),m=e.target.closest('[data-gm]'),s=e.target.closest('#t-save');
     if(x){T.gallery.splice(+x.dataset.gx,1);changed=true;draw()}if(m){const i=+m.dataset.gm;[T.gallery[i-1],T.gallery[i]]=[T.gallery[i],T.gallery[i-1]];changed=true;draw()}
     if(s)busy(s,async()=>{try{await setDoc(doc(db,'settings','story'),{...T,updatedAt:serverTimestamp()});changed=false;clear();el.querySelector('.savebar').hidden=true;toast('Pages saved')}catch(_){toast('Not saved. Check your connection.')}})};
+  // bulk gallery tray
+  function tray(first){let items=[],working=false;
+    const m=Modal.open({title:'Add to gallery',variant:'full',guard:async()=>!working&&(!items.length||await Modal.confirm({title:'Discard these photos?',message:'They have not been published.',confirm:'Discard',cancel:'Keep'})),
+      html:`<div class="drop" id="tdrop"><button type="button" class="btn btn--ghost" id="tadd">Add more photos</button><p class="hint">or drop them here</p><input type="file" accept="image/*" multiple hidden id="tfile"></div><div class="fld"><label for="tall">One caption for all (optional)</label><input id="tall" class="inp"><button type="button" class="linkbtn" id="tapply">Apply to all</button></div><div class="gl" id="tgrid"></div>`,
+      footer:'<button class="btn btn--ghost" data-modal-close>Cancel</button><button class="btn" id="tpub">Publish all</button>'});
+    const q=s=>m.el.querySelector(s);
+    const paint=()=>{q('#tgrid').innerHTML=items.map((x,i)=>`<div><img src="${x.src}" alt=""><input class="inp" aria-label="Caption" placeholder="Caption" data-tc="${i}" value="${esc(x.caption)}"><p><small>${x.state||''}</small>${i?`<button type="button" class="linkbtn" data-tu="${i}">Move up</button>`:''}<button type="button" class="linkbtn warn" data-tx="${i}">Remove</button></p></div>`).join('');q('#tpub').textContent=items.some(x=>x.state==='Failed')?'Retry':`Publish all (${items.length})`;q('#tpub').disabled=working||!items.length};
+    const add=fs=>{if(working)return;items.push(...fs.filter(f=>f.type.startsWith('image/')).map(f=>({f,src:URL.createObjectURL(f),caption:''})));paint()};
+    q('#tadd').onclick=()=>q('#tfile').click();q('#tfile').onchange=e=>{e.stopPropagation();add([...e.target.files]);e.target.value=''};
+    q('#tdrop').ondragover=e=>e.preventDefault();q('#tdrop').ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files])};
+    q('#tapply').onclick=()=>{if(working)return;items.forEach(x=>x.caption=q('#tall').value);paint()};
+    q('#tgrid').oninput=e=>{const i=e.target.dataset.tc;if(i!==undefined)items[i].caption=e.target.value};
+    q('#tgrid').onclick=e=>{if(working)return;const x=e.target.closest('[data-tx]'),u=e.target.closest('[data-tu]');if(x){items.splice(+x.dataset.tx,1);paint()}if(u){const i=+u.dataset.tu;[items[i-1],items[i]]=[items[i],items[i-1]];paint()}};
+    q('#tpub').onclick=async()=>{if(working)return;working=true;
+      for(const x of items){if(x.url)continue;x.state='Uploading';paint();try{x.url=await send(await prep(x.f),'pages',r=>{});x.state='Ready'}catch(_){x.state='Failed'}paint()}
+      if(items.every(x=>x.url)){const gallery=[...T.gallery,...items.map(x=>({url:x.url,caption:x.caption}))];
+        try{await setDoc(doc(db,'settings','story'),{gallery,updatedAt:serverTimestamp()},{merge:true});T.gallery=gallery;items=[];working=false;m.close(true);draw();toast('Published to the gallery');return}catch(_){toast('Not saved. Check your connection and press Publish again.')}}
+      working=false;paint()};
+    add(first)}
   draw()}
 addEventListener('beforeunload',e=>{if(changed)e.preventDefault()});
 // --- product form
