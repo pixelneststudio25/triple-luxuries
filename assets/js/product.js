@@ -1,4 +1,4 @@
-import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc,img}from'./card.js';import{gallery}from'./gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';import{Icon}from'./icons.js';
+import{products,rooms,failed}from'./data.js';import{naira}from'./settings.js';import{card,photo,esc,img}from'./card.js';import{gallery}from'./pdp-gallery.js';import{Picks}from'./picks.js';import{waLink,msgProduct,msgMeasure,msgNotify}from'./wa.js';import{Modal,toast}from'./ui.js';import{Icon}from'./icons.js';
 const $=s=>document.querySelector(s),root=$('#pdp');let p,qty=1,gift=false,note='',colour='',slide;
 const slugOf=()=>new URLSearchParams(location.search).get('s')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());
 const full=u=>u.replace('/upload/','/upload/c_limit,w_1400,h_1400,f_auto,q_auto/'),bg=i=>p.images?.length?`url('${full(p.images[i%p.images.length])}') center/contain no-repeat var(--blush)`:photo(p,i);
