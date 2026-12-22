@@ -10,5 +10,9 @@ export const Icon={
   bag:svg('<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>'),
   ruler:svg('<path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>'),
   share:svg('<path d="M12 15V3M8 7l4-4 4 4M5 12v9h14v-9"/>'),
-  bell:svg('<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>')
+  bell:svg('<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>'),
+  // Brand-section strand icons: a loop of yarn, a needle and thread, a sparkle.
+  hook:svg('<path d="M12 3a6 6 0 100 12 4 4 0 100-8 2 2 0 100 4"/>'),
+  needle:svg('<path d="M4 20L18 6"/><circle cx="19" cy="5" r="1.4"/><path d="M13 11c2 2 2 5-1 7-2 1-4 0-4-2"/>'),
+  sparkle:svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')
 };

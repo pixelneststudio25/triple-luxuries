@@ -30,7 +30,25 @@
 .st .ph{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--blush);border-radius:4px}.st .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .st__three{display:grid;gap:var(--s6)}@media(min-width:768px){.st__three{grid-template-columns:repeat(3,1fr)}}
 .st__text{max-width:62ch;margin:0}.st__verse{margin:0;padding:var(--s6) 0;border-block:1px solid var(--gold);text-align:center;font:italic 400 28px 'Cormorant Garamond',serif}.st__verse cite{display:block;font:400 14px var(--sans);margin-top:var(--s3)}
-.st__gal{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}@media(min-width:768px){.st__gal{grid-template-columns:repeat(4,1fr)}}.st__gal figure{margin:0}.st__gal figcaption{font-size:14px;color:var(--cocoa-soft)}
+.st__hero{display:grid;gap:var(--s6);align-items:center}
+@media(min-width:768px){.st__hero{grid-template-columns:1.1fr 1fr}}
+.st__hero .ph{aspect-ratio:4/5}
+.st__hero .eyebrow{font:500 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+.st__sisbtn{all:unset;display:block;position:relative;width:100%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;cursor:pointer}
+.st__sisbtn .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.st__sisbtn::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.68));pointer-events:none}
+.st__sisname{position:absolute;left:var(--s4);right:var(--s4);bottom:var(--s4);z-index:2;color:#fff;font:500 22px var(--head);text-align:left}
+.st__sisbio{position:absolute;inset:0;z-index:3;background:color-mix(in srgb,var(--cocoa) 94%,transparent);color:var(--ivory);padding:var(--s5);font-size:14px;line-height:1.7;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:var(--s2);transform:translateY(100%);transition:transform 360ms var(--ease-out)}
+.st__sisbio b{font:500 20px var(--head)}
+.st__sisbtn[aria-expanded=true] .st__sisbio{transform:none}
+@media(hover:hover){.st__sisbtn:hover .st__sisbio{transform:none}}
+.tl{display:grid;gap:var(--s6);margin-top:var(--s6)}
+@media(min-width:640px){.tl{grid-template-columns:repeat(3,1fr)}}
+.tl__step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s3)}
+.tl__shot{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid var(--gold)}
+.tl__shot .ph{aspect-ratio:1/1}
+.tl__step .bi{width:26px;height:26px;stroke:var(--gold);margin:0}
+.tl__step span{font-size:14px;color:var(--cocoa-soft)}
 
 .ct{display:grid;gap:var(--s8);padding-bottom:var(--s8)}@media(min-width:900px){.ct{grid-template-columns:1fr 1fr;align-items:start}}.ct li{margin-bottom:var(--s2)}.ct .inp{width:100%}.ct form .btn{width:100%}
 

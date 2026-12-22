@@ -39,7 +39,7 @@
 .hd__a>*{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:none;color:var(--cocoa);cursor:pointer;transition:background 240ms}
 .hd__a>*:hover,.hd__a>*:active{background:var(--blush)}.hd__a .ic{width:19px;height:19px}
 .tabbar button{display:flex;align-items:center;gap:8px}
-@media(max-width:639px){.tabbar button{flex:1;flex-direction:column;gap:4px;padding:8px 0;border:0;font-size:11px}.tabbar .ic{box-sizing:content-box;padding:4px 18px;border-radius:99px;transition:background 240ms}.tabbar [aria-selected=true] .ic{background:var(--blush)}}
+@media(max-width:639px){.tabbar button{flex:1;flex-direction:column;gap:4px;padding:8px 0;border:0}.tabbar .ic{box-sizing:content-box;padding:4px 18px;border-radius:99px;transition:background 240ms}.tabbar [aria-selected=true] .ic{background:var(--blush)}}
 .adm~.toasts,body:has(.adm) .toasts{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto}
 body:has(.adm) .toast{transform:translateY(-12px)}body:has(.adm) .toast.is-in{transform:none}
 .savebar{bottom:80px}.fab{bottom:calc(92px + env(safe-area-inset-bottom))}

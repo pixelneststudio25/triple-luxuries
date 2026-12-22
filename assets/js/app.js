@@ -11,6 +11,11 @@ inp.addEventListener('input',()=>{const t=inp.value.trim().toLowerCase();show(t?
 
 // Home photos chosen in admin (rooms 1-3, sisters slide)
 import{LIVE}from'./data.js';
+import{storyDefault}from'./story-default.js';
+{const b={...storyDefault.brand,...LIVE?.st?.brand,strands:{...storyDefault.brand.strands,...LIVE?.st?.brand?.strands}};
+  const lab=document.querySelector('.brand__label'),head=document.querySelector('.brand__head');
+  if(lab)lab.textContent=b.label;if(head)head.textContent=b.heading;
+  document.querySelectorAll('[data-strand]').forEach(p=>{const t=b.strands[p.dataset.strand];if(t)p.textContent=t})}
 (LIVE?.st?.home||[]).forEach((u,i)=>{if(!u)return;const src=u.replace('/upload/','/upload/c_limit,w_1400,h_1800,f_auto,q_auto/'),v=`url("${src}")`;
   const room=['triple-crochet','shaloms-creations','accessories'][i];
   document.querySelectorAll(room?`.strand[href="/shop/${room}"],.mega .room[href="/shop/${room}"] .ph`:'.strand--none').forEach(el=>{if(el.classList.contains('ph')){el.style.background=`${v} center/cover`;el.textContent=''}else el.style.setProperty('--img',v)});
