@@ -60,7 +60,7 @@ body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.card.skel .card__img{animation:none}}
 
 .md--full{align-items:stretch;justify-content:center}.md--full .md__panel{width:min(720px,100%);max-height:none;height:100dvh;border-radius:0;opacity:0;transition:opacity 250ms}.md--full.is-open .md__panel{opacity:1}.md--full .md__foot .btn{flex:1}
-.zm{overflow:auto;height:100%;cursor:zoom-in}.zm img{display:block;width:100%}.zm.in{cursor:zoom-out}.zm.in img{width:250%;max-width:none}.car{cursor:zoom-in}
+.zm{overflow:auto;height:100%;cursor:zoom-in}.zm img{display:block;width:100%}.zm.in{cursor:zoom-out}.zm.in img{width:250%;max-width:none}.gal__zoom{cursor:zoom-in}
 
 .btn{text-align:center;line-height:1.4}.bi{width:18px;height:18px;flex:none;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.linkbtn .bi{vertical-align:-4px}
 .ftr__grid a .bi,.igs a .bi{width:15px;height:15px;margin-right:6px;vertical-align:-3px}
