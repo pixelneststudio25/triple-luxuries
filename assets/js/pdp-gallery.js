@@ -16,7 +16,7 @@ export function gallery(main,thumbs,bgs,full=[]){
   main.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){swiped=true;show(cur+(dx<0?1:-1))}});
   main.style.touchAction='pan-y';
   if(full.length){
-    main.classList.add('car');main.tabIndex=0;main.setAttribute('role','button');main.setAttribute('aria-label','Zoom photo');
+    main.classList.add('gal__zoom');main.tabIndex=0;main.setAttribute('role','button');main.setAttribute('aria-label','Zoom photo');
     const zoom=()=>{
       const z=document.createElement('div');z.className='zm';
       const im=document.createElement('img');im.src=full[cur%full.length];im.alt='';z.append(im);
