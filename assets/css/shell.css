@@ -143,3 +143,6 @@ body.hdr-off .bar{top:0}
 }
 @media(prefers-reduced-motion:reduce){.mslide,.mslide.is-on{transform:none}}
 @media(max-width:767px){.bar .dd,#sort{display:none}}
+
+.ftr__admin{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:var(--s4);padding:0 18px;border:1px solid rgba(184,149,90,.55);border-radius:999px;font-size:13px;letter-spacing:.04em;text-decoration:none;color:inherit}
+.ftr__admin .bi{width:16px;height:16px;margin:0;fill:none;stroke:currentColor;stroke-width:1.6}

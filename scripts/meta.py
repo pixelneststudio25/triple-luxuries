@@ -6,7 +6,7 @@ P={ # path: (title, image, description)
 'index.html':('Triple Luxuries | Little luxuries, made with love','/og-default.png','Crocheted and sewn scrunchies, plus accessories, by three sisters in Abuja.'),
 'shop/index.html':('Shop All Pieces | Triple Luxuries','/og/shop.jpg','Browse crocheted and sewn scrunchies and accessories, and order easily on WhatsApp.'),
 'shop/triple-crochet/index.html':('Triple Crochet | Triple Luxuries','/og/triple-crochet.jpg','Handmade scrunchies and crochet pieces in soft colours, made to order in Abuja.'),
-'shop/shaloms-creations/index.html':("Shalom’s Creations | Triple Luxuries",'/og/shaloms-creations.jpg','Scrunchies sewn by hand in satin, velvet and silk. Cute, classy, handmade.'),
+'shop/shaloms-creations/index.html':("Shalom’s Creations | Triple Luxuries",'/og/shaloms-creations.jpg','Hand-sewn scrunchies in satin, velvet and silk, made to order in Abuja. Cute, classy, handmade.'),
 'shop/accessories/index.html':('Accessories | Triple Luxuries','/og/accessories.jpg','Bags, earrings, necklaces, headbands and more finishing touches, chosen and made by three sisters.'),
 'bundles/index.html':('Bundles | Triple Luxuries','/og/bundles.jpg','Matching sets at a gentler price, ready to treat yourself or someone you love.'),
 'gallery/index.html':('Gallery | Triple Luxuries','/og/gallery.jpg','A closer look at pieces crocheted and sewn by three sisters in Abuja.'),
