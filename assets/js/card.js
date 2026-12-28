@@ -6,16 +6,18 @@ export const img=(u,w=600)=>u&&u.includes('/upload/')?u.replace('/upload/',`/upl
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 export const photo=(p,i=0)=>p.images?.length?`url('${img(p.images[i%p.images.length],1000)}') center/cover`:tint(p.hex,i);
 
+export const madeBy=p=>p.origin!=='handmade'?'Curated by us':({'triple-crochet':'Crocheted by hand','shaloms-creations':'Sewn by hand'})[p.room]||'Handmade by us';
+
 export const card=(p,i=0)=>{
-  const out=p.status==='sold-out',cloth=p.room==='shaloms-creations',cs=p.colours||[];
+  const out=p.status==='sold-out',cs=p.colours||[];
   const heart=out?'':`<button class="card__heart" data-heart="${p.slug}" aria-label="Save ${esc(p.name)} to My Picks" aria-pressed="${Picks.has('p:'+p.slug)?'true':'false'}">${Icon.heart}</button>`;
-  const add=(out||cloth)?'':`<button class="card__add" data-add="${p.slug}" data-colours='${esc(JSON.stringify(cs.map(c=>c.name)))}' aria-label="Add ${esc(p.name)} to My Picks">${Icon.bag}<span>Add</span></button>`;
+  const add=out?'':`<button class="card__add" data-add="${p.slug}" data-colours='${esc(JSON.stringify(cs.map(c=>c.name)))}' aria-label="Add ${esc(p.name)} to My Picks">${Icon.bag}<span>Add</span></button>`;
   return`<div class="card${out?' is-out':''}" style="--i:${i%6}" data-reveal>
 <div class="card__media">
 <a class="card__link" href="/product/?s=${p.slug}" data-cursor="view" tabindex="-1" aria-hidden="true">
 <div class="ph card__img" style="--tint:${p.hex}">${p.images?.[0]?`<img src="${img(p.images[0])}" alt="" loading="lazy">${p.images[1]?`<img class="i2" src="${img(p.images[1])}" alt="" loading="lazy">`:''}`:''}<span class="b"></span>${out?'<em class="flag">Sold out</em>':''}</div>
 </a>${heart}${add}</div>
-<a class="card__link" href="/product/?s=${p.slug}" data-cursor="view"><h3>${p.name}</h3><p class="price">${naira(p.price)}</p><small class="tag">${p.origin==='handmade'?'Handmade by us':'Curated by us'}</small></a></div>`;
+<a class="card__link" href="/product/?s=${p.slug}" data-cursor="view"><h3>${p.name}</h3><p class="price">${naira(p.price)}</p><small class="tag">${madeBy(p)}</small></a></div>`;
 };
 export const reveal=r=>r.querySelectorAll('[data-reveal]').forEach(el=>requestAnimationFrame(()=>el.classList.add('is-in')));
 export const tint=(hex,i=0)=>`linear-gradient(${[160,200,120,250][i%4]}deg,var(--ivory),color-mix(in srgb,${hex} 55%,var(--blush)))${i%2?`,radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 55%)`:''}`;
